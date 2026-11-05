@@ -73,10 +73,9 @@ class Hunchworth extends \App\SupportedApps implements \App\EnhancedApps
         }
         $authenticated = false;
         try {
-            if (array_intersect($selected, ["reports", "credits"])) {
-                $this->login();
-                $authenticated = true;
-            }
+            // Every statistics endpoint requires a signed-in session.
+            $this->login();
+            $authenticated = true;
             $values = [];
             if (array_intersect($selected, ["seeds", "generated", "pending"])) {
                 $seeds = $this->request("api/ideas/seeds");
@@ -134,6 +133,11 @@ class Hunchworth extends \App\SupportedApps implements \App\EnhancedApps
             ],
             "POST"
         );
+        if (!empty($result->waitlisted)) {
+            throw new \RuntimeException(
+                "Failed: Hunchworth account is not approved yet"
+            );
+        }
         if (($result->ok ?? false) !== true) {
             throw new \RuntimeException(
                 "Failed: Invalid Hunchworth credentials"
