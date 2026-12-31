@@ -1,0 +1,10 @@
+{
+  "appid": "3be09de0be4de8ed3c8072bb775a4ddb5ed8a155",
+  "name": "Humblebrag",
+  "website": "https://github.com/sidevesh/humblebrag",
+  "license": "Proprietary",
+  "description": "Humblebrag turns your real work into X posts in your own voice and finds replies worth making.",
+  "enhanced": true,
+  "tile_background": "dark",
+  "icon": "humblebrag.svg"
+}
